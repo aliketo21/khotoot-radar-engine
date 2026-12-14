@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aliketo21/khotoot-radar-engine/schemas/source-registry.schema.json",
+  "title": "KHOTOOT // RADAR source registry entry",
+  "description": "One file per source. Domains and regions are open lists: any number of each, and new values are added to the vocabularies without changing this schema.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "url",
+    "provider",
+    "domains",
+    "regions",
+    "access",
+    "cost",
+    "license",
+    "classification",
+    "status",
+    "provenance",
+    "registered"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable slug, never reused."
+    },
+    "name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Organisation that publishes the data."
+    },
+    "description": {
+      "type": "string"
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)*$"
+      },
+      "description": "Dot-separated, open vocabulary, e.g. security.conflict-events, economy.energy.oil, environment.water. Listed in registry/vocabularies/domains.yaml."
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(global|[A-Z]{2}(-[A-Z0-9]{1,3})?|region:[a-z0-9-]+)$"
+      },
+      "description": "'global', ISO 3166-1 alpha-2 (IQ), ISO 3166-2 subdivision (IQ-BG), or a named region (region:mena). Listed in registry/vocabularies/regions.yaml."
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "BCP 47 tag, e.g. ar, en, ku"
+      }
+    },
+    "access": {
+      "type": "object",
+      "required": [
+        "method",
+        "auth"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "api",
+            "bulk-download",
+            "rss",
+            "web-page",
+            "mcp-server",
+            "github-repo",
+            "manual"
+          ]
+        },
+        "auth": {
+          "enum": [
+            "none",
+            "free-key",
+            "free-account",
+            "oauth"
+          ]
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "format": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rate_limit": {
+          "type": "string"
+        },
+        "update_cadence": {
+          "enum": [
+            "realtime",
+            "hourly",
+            "daily",
+            "weekly",
+            "monthly",
+            "quarterly",
+            "annual",
+            "irregular",
+            "static"
+          ]
+        },
+        "secret_name": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$",
+          "description": "NAME of the GitHub Actions secret only. The value is never stored in any repository."
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "tier",
+        "verified_on",
+        "evidence_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tier": {
+          "const": "free",
+          "description": "Zero-additional-cost policy: only free sources can be registered. Trials are not free."
+        },
+        "verified_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Official pricing/terms page proving the use is free."
+        },
+        "limits": {
+          "type": "string",
+          "description": "Free-tier quota, if any."
+        },
+        "requires_payment_method": {
+          "const": false
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "name",
+        "redistribution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "SPDX id where possible (CC-BY-4.0, ODbL-1.0, CC0-1.0) or the provider's terms name."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "redistribution": {
+          "enum": [
+            "allowed",
+            "attribution-required",
+            "share-alike",
+            "non-commercial",
+            "internal-only",
+            "prohibited",
+            "unknown"
+          ]
+        },
+        "attribution_text": {
+          "type": "string"
+        }
+      }
+    },
+    "classification": {
+      "enum": [
+        "public",
+        "internal",
+        "restricted"
+      ],
+      "description": "Highest classification of data collected from this source. See governance/security-policy.md."
+    },
+    "collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "runs_in": {
+          "enum": [
+            "engine",
+            "core",
+            "manual"
+          ],
+          "description": "engine = public repo (only for public+redistributable data); core = private repo."
+        },
+        "collector": {
+          "type": "string",
+          "description": "Path of the collector script."
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "reliability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "enum": [
+            "official-government",
+            "intergovernmental",
+            "academic",
+            "ngo",
+            "media",
+            "open-community",
+            "commercial-free",
+            "other"
+          ]
+        },
+        "assessment": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unassessed"
+          ]
+        },
+        "known_biases": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "citation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "citation": {
+          "type": "string",
+          "description": "How Khotoot outputs must cite this source."
+        },
+        "doi": {
+          "type": "string"
+        },
+        "methodology_url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "editorial_note": {
+      "type": "string",
+      "description": "Security/military sources: strategic, historical and journalistic analysis only."
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "approved",
+        "paused",
+        "retired"
+      ]
+    },
+    "registered": {
+      "type": "object",
+      "required": [
+        "by",
+        "date"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "reviewed_on": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

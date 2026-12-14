@@ -1,0 +1,20 @@
+# Secrets and credentials: never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*token*
+*secret*
+credentials*.json
+service-account*.json
+# Local / generated
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.cache/
+tmp/
+*.log
+.DS_Store
