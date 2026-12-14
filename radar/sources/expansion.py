@@ -153,7 +153,7 @@ class ArxivAICounts(Collector):
                 if str(y) in done.get(cat, {}) and y < last:
                     rows.append({"category": cat, "year": y, "submissions": done[cat][str(y)]}); continue
                 q = f"cat:{cat} AND submittedDate:[{y}01010000 TO {y}12312359]"
-                t = self.get(self.API, params={"search_query": q, "max_results": 0}, timeout=60).text
+                t = self.get(self.API, params={"search_query": q, "start": 0, "max_results": 1}, timeout=60, tries=4).text
                 n = int(re.search(r"<opensearch:totalResults[^>]*>(\d+)<", t).group(1))
                 rows.append({"category": cat, "year": y, "submissions": n})
                 if y < last: done.setdefault(cat, {})[str(y)] = n
