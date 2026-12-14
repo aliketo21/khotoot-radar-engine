@@ -1,0 +1,25 @@
+[
+ {
+  "source_id": "arxiv-ai-counts",
+  "run1": {
+   "status": "ok",
+   "rows": 102,
+   "wall_s": 606.23,
+   "requests": 102,
+   "bytes_in": 300689,
+   "error": null
+  },
+  "run1_partitions_changed": 17,
+  "run2": {
+   "status": "ok",
+   "rows": 102,
+   "wall_s": 30.05,
+   "requests": 6,
+   "bytes_in": 17280,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 17,
+  "idempotent": true
+ }
+]
