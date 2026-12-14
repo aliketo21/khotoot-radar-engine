@@ -1,0 +1,27 @@
+{
+ "source_id": "ember-yearly",
+ "engine_version": "0.1.0",
+ "status": "error",
+ "error": "KeyError: 'area_type'",
+ "rows": 0,
+ "duplicates_removed": 0,
+ "files": [],
+ "retrieved_at": "2026-12-14T20:09:23Z",
+ "meta": {
+  "source_id": "ember-yearly",
+  "name": "Ember Yearly Electricity Data (bulk CSV)",
+  "url": "https://storage.googleapis.com/emb-prod-bkt-publicdata/public-downloads/yearly_full_release_long_format.csv",
+  "licence": "CC-BY-4.0",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "Ember, Yearly Electricity Data (CC BY 4.0), https://ember-energy.org/",
+  "classification": "public",
+  "min_interval_s": 1
+ },
+ "wall_s": 0.23,
+ "cpu_s": 0.0,
+ "max_rss_mb": 810.5,
+ "requests": 1,
+ "bytes_in": 320,
+ "errors": 0
+}
