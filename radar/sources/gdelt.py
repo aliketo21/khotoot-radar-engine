@@ -13,7 +13,7 @@ class GdeltTimeline(Collector):
     meta = SourceMeta("gdelt-doc-timeline", "GDELT DOC 2.0 timeline volume (aggregate media attention)",
                       "https://api.gdeltproject.org/api/v2/doc/doc", "GDELT terms (unrestricted with citation)",
                       "attribution-required", "pending", "The GDELT Project, https://www.gdeltproject.org/",
-                      min_interval_s=6.0)  # GDELT asks for ~1 request / 5 s
+                      min_interval_s=12.0)  # GDELT asks for ~1 request / 5 s
     key = ["query_id", "date"]
 
     def fetch(self):
@@ -22,7 +22,7 @@ class GdeltTimeline(Collector):
         for qid, q in QUERIES.items():
             r = self.get(self.meta.url, params={"query": q, "mode": "timelinevolraw", "format": "json",
                                                 "startdatetime": "20170101000000", "enddatetime": end,
-                                                "timelinesmooth": 0}).json()
+                                                "timelinesmooth": 0}, tries=6, timeout=120).json()
             for series in r.get("timeline", []):
                 for p in series.get("data", []):
                     rows.append({"query_id": qid, "query": q, "series": series.get("series"),

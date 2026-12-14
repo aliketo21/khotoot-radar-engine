@@ -17,7 +17,7 @@ class WorldBankWDI(Collector):
     meta = SourceMeta("worldbank-wdi", "World Bank World Development Indicators",
                       "https://api.worldbank.org/v2/", "CC-BY-4.0", "attribution-required", "pending",
                       "The World Bank, World Development Indicators (CC BY 4.0). Military expenditure series originate from SIPRI.",
-                      min_interval_s=0.5)
+                      min_interval_s=1.0)
     key = ["indicator", "iso3", "year"]
     schema = pa.DataFrameSchema({
         "indicator": pa.Column(str), "iso3": pa.Column(str, pa.Check.str_length(3, 3)),
@@ -30,7 +30,7 @@ class WorldBankWDI(Collector):
             page, pages = 1, 1
             while page <= pages:
                 r = self.get(f"https://api.worldbank.org/v2/country/all/indicator/{ind}",
-                             params={"format": "json", "per_page": 20000, "page": page, "date": "1960:2025"}).json()
+                             params={"format": "json", "per_page": 1000, "page": page, "date": "1960:2025"}).json()
                 pages = r[0].get("pages", 1)
                 for x in r[1] or []:
                     if x.get("countryiso3code"):

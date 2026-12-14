@@ -8,11 +8,14 @@ from . import USER_AGENT
 def wdi(indicators=("NY.GDP.PCAP.CD", "MS.MIL.XPND.GD.ZS")):
     s = requests.Session(); s.headers["User-Agent"] = USER_AGENT
     for ind in indicators:
-        r = s.get(f"https://api.worldbank.org/v2/country/all/indicator/{ind}",
-                  params={"format": "json", "per_page": 20000, "date": "1960:2025"}, timeout=60).json()
-        for x in r[1] or []:
-            if x.get("countryiso3code"):
-                yield {"indicator": ind, "iso3": x["countryiso3code"], "year": int(x["date"]), "value": x["value"]}
+        page, pages = 1, 1
+        while page <= pages:
+            r = s.get(f"https://api.worldbank.org/v2/country/all/indicator/{ind}",
+                      params={"format": "json", "per_page": 1000, "page": page, "date": "1960:2025"}, timeout=60)
+            r.raise_for_status(); j = r.json(); pages = j[0].get("pages", 1); page += 1
+            for x in j[1] or []:
+                if x.get("countryiso3code"):
+                    yield {"indicator": ind, "iso3": x["countryiso3code"], "year": int(x["date"]), "value": x["value"]}
 
 if __name__ == "__main__":
     t, c = time.time(), time.process_time()
