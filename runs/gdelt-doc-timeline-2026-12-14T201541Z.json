@@ -1,0 +1,38 @@
+{
+ "source_id": "gdelt-doc-timeline",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 10755,
+ "duplicates_removed": 0,
+ "files": [
+  "data/gdelt-doc-timeline/year=2017/part.parquet",
+  "data/gdelt-doc-timeline/year=2018/part.parquet",
+  "data/gdelt-doc-timeline/year=2019/part.parquet",
+  "data/gdelt-doc-timeline/year=2020/part.parquet",
+  "data/gdelt-doc-timeline/year=2021/part.parquet",
+  "data/gdelt-doc-timeline/year=2022/part.parquet",
+  "data/gdelt-doc-timeline/year=2023/part.parquet",
+  "data/gdelt-doc-timeline/year=2024/part.parquet",
+  "data/gdelt-doc-timeline/year=2025/part.parquet",
+  "data/gdelt-doc-timeline/year=2026/part.parquet"
+ ],
+ "retrieved_at": "2026-12-14T20:15:41Z",
+ "meta": {
+  "source_id": "gdelt-doc-timeline",
+  "name": "GDELT DOC 2.0 timeline volume (aggregate media attention)",
+  "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+  "licence": "GDELT terms (unrestricted with citation)",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "The GDELT Project, https://www.gdeltproject.org/",
+  "classification": "public",
+  "min_interval_s": 12.0
+ },
+ "wall_s": 318.68,
+ "cpu_s": 0.12,
+ "max_rss_mb": 172.9,
+ "requests": 7,
+ "bytes_in": 635780,
+ "errors": 4
+}

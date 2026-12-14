@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "d9e2b5c2bac34850afa0a0c6f3a819d720f1bb2f1c23b906f3889a6b28f58ed4",
+ "rows": 1095,
+ "source_id": "gdelt-doc-timeline",
+ "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+ "licence": "GDELT terms (unrestricted with citation)",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "The GDELT Project, https://www.gdeltproject.org/",
+ "retrieved_at": "2026-12-14T20:15:41Z",
+ "engine_version": "0.1.0"
+}

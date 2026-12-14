@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "49b0881b24b9f591151c58ca2e21389008cccdca9b9d39d1756f529362235960",
+ "rows": 107,
+ "source_id": "owid-energy",
+ "source_url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+ "licence": "CC-BY-4.0",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "Our World in Data energy dataset (CC BY 4.0), based on Ember and the Energy Institute Statistical Review of World Energy",
+ "retrieved_at": "2026-12-14T20:21:00Z",
+ "engine_version": "0.1.0"
+}
