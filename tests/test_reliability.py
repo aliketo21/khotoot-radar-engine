@@ -122,6 +122,24 @@ with tempfile.TemporaryDirectory() as d:
     c, ad = mk([(200, json.dumps(GOOD), {})]); r3 = c.run()
     check("unchanged content without validators detected by hash", r3["status"] == "unchanged", r3["error"])
 
+class Incr(Api):
+    meta = SourceMeta("rel-incr", "Incremental test", "https://example.test/recent.json", "CC0-1.0", "allowed", "pending",
+                      "t", min_interval_s=0)
+    merge_existing = True
+
+with tempfile.TemporaryDirectory() as d:
+    out = pathlib.Path(d)
+    def mk(rows):
+        c = Incr(out); c.http.mount("https://", Scripted([(200, json.dumps(rows), {})])); return c
+    mk(GOOD).run()
+    recent = [{"k": "a", "year": 2009, "v": 2009.0}, {"k": "c", "year": 2009, "v": 1.0}]   # only last period + one new row
+    r = mk(recent).run()
+    import pyarrow.parquet as pq
+    n2009 = pq.ParquetFile(out / "data/rel-incr/year=2009/part.parquet").read().num_rows
+    n2000 = pq.ParquetFile(out / "data/rel-incr/year=2000/part.parquet").read().num_rows
+    check("incremental fetch merges into history (no loss)", r["status"] == "ok" and n2009 == 3 and n2000 == 2,
+          f"2009 rows={n2009} (was 2, +1 new), 2000 rows={n2000} untouched")
+
 passed = sum(x["pass"] for x in results)
 print(json.dumps({"summary": f"{passed}/{len(results)} passed"}))
 sys.exit(0 if passed == len(results) else 1)

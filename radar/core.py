@@ -66,6 +66,8 @@ class Collector:
     # so a partial or failed retrieval cannot overwrite valid history. Override per run with allow_shrink.
     max_shrink: float = 0.10
     allow_shrink: bool = False
+    # Incremental sources fetch only recent rows: merge them into the stored partition (new rows win on key).
+    merge_existing: bool = False
 
     def __init__(self, out: pathlib.Path):
         self.out = pathlib.Path(out)
@@ -198,6 +200,11 @@ class Collector:
             d.mkdir(parents=True, exist_ok=True)
             p = d / "part.parquet"
             tmp = d / ".tmp.parquet"
+            if self.merge_existing and p.exists():
+                import pyarrow.parquet as pq
+                old_df = pq.ParquetFile(p).read().to_pandas()
+                g = pd.concat([old_df.assign(_retrieved_at=g["_retrieved_at"].iloc[0]), g], ignore_index=True)
+                g = g.drop_duplicates(subset=self.key or None, keep="last")
             g.drop(columns=["_retrieved_at"]).sort_values(self.key or list(g.columns[:1])).to_parquet(
                 tmp, index=False, compression="zstd")
             new_hash = hashlib.sha256(tmp.read_bytes()).hexdigest()
