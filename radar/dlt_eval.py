@@ -22,8 +22,8 @@ if __name__ == "__main__":
     p = dlt.pipeline(pipeline_name="radar_eval", destination=dlt.destinations.duckdb("/tmp/dlt_eval.duckdb"),
                      dataset_name="eval")
     info = p.run(unhcr())
-    with p.sql_client() as c:
-        rows = c.execute_sql("SELECT COUNT(*) FROM unhcr")[0][0]
+    with p.sql_client() as client:
+        rows = client.execute_sql("SELECT COUNT(*) FROM unhcr")[0][0]
     print(json.dumps({"tool": "dlt", "source": "unhcr", "rows": rows, "wall_s": round(time.time() - t, 2),
                       "cpu_s": round(time.process_time() - c, 2),
                       "max_rss_mb": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1),
