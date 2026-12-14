@@ -12,7 +12,7 @@ class UCDPBattleDeaths(Collector):
     key = ["conflict_id", "year"]
 
     def fetch(self):
-        z = zipfile.ZipFile(io.BytesIO(self.get(self.meta.url, timeout=300).content))
+        z = zipfile.ZipFile(io.BytesIO(self.get_if_changed(self.meta.url, timeout=300).content))
         name = [n for n in z.namelist() if n.endswith(".csv")][0]
         df = pd.read_csv(z.open(name), low_memory=False)
         df.columns = [c.lower() for c in df.columns]
@@ -28,7 +28,7 @@ class UCDPGedCountryYear(Collector):
     key = ["country_id", "year", "type_of_violence"]
 
     def fetch(self):
-        z = zipfile.ZipFile(io.BytesIO(self.get(self.meta.url, timeout=600).content))
+        z = zipfile.ZipFile(io.BytesIO(self.get_if_changed(self.meta.url, timeout=600).content))
         name = [n for n in z.namelist() if n.endswith(".csv")][0]
         cols = ["country", "country_id", "year", "type_of_violence", "best", "low", "high"]
         df = pd.read_csv(z.open(name), usecols=cols, low_memory=False)

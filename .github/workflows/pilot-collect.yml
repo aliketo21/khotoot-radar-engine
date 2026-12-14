@@ -7,6 +7,9 @@ on:
       sources:
         description: "Space-separated source ids, or 'all'"
         default: "all"
+      mode:
+        description: "collect | reliability (offline failure tests + every collector run twice)"
+        default: "collect"
       dlt_eval:
         description: "Also run the dlt evaluation"
         type: boolean
@@ -27,12 +30,22 @@ jobs:
           /usr/bin/time -v pip install --disable-pip-version-check -q -r requirements.txt 2> pip-time.txt
           grep -E "Elapsed|Maximum resident" pip-time.txt
       - name: Offline tests
-        run: python -m tests.test_core
+        run: |
+          set -o pipefail
+          python -m tests.test_core
+          python -m tests.test_reliability | tee reliability-offline.jsonl
       - name: Restore previous pilot data (incremental)
         run: |
           if git fetch origin pilot-data --depth=1; then git worktree add -B pilot-data out FETCH_HEAD
           else git worktree add --orphan -b pilot-data out; fi
+      - name: Reliability (live double run)
+        if: inputs.mode == 'reliability'
+        run: |
+          mkdir -p out/runs && cp reliability-offline.jsonl out/runs/reliability-offline-${{ github.run_id }}.jsonl
+          /usr/bin/time -v python -m radar.reliability_live --out out ${{ inputs.sources }} 2> collect-time.txt | tee collect.log
+          grep -E "Elapsed|Maximum resident|User time|System time" collect-time.txt
       - name: Collect
+        if: inputs.mode != 'reliability'
         run: |
           /usr/bin/time -v python -m radar.run --public-only --out out ${{ inputs.sources }} 2> collect-time.txt | tee collect.log
           grep -E "Elapsed|Maximum resident|User time|System time" collect-time.txt

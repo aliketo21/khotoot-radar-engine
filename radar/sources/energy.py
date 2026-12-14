@@ -18,7 +18,7 @@ class EmberYearly(Collector):
     key = ["iso3", "year"]
 
     def fetch(self):
-        df = pd.read_csv(io.StringIO(self.get(URL, timeout=300).text), low_memory=False)
+        df = pd.read_csv(io.StringIO(self.get_if_changed(URL, timeout=300).text), low_memory=False)
         df = df[[c for c in COLS if c in df]].rename(columns={"iso_code": "iso3"})
         df = df[df["iso3"].notna() & ~df["iso3"].astype(str).str.startswith("OWID")]
         df["year"] = df["year"].astype(int)

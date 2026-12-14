@@ -12,6 +12,22 @@ INDICATORS = {
     "MS.MIL.XPND.GD.ZS": "Military expenditure (% of GDP) [origin: SIPRI]",
     "MS.MIL.XPND.CD": "Military expenditure (current USD) [origin: SIPRI]",
     "SP.POP.TOTL": "Population, total",
+    # Phase 05 expansion: trade, finance, governance-adjacent, technology, social and demographic indicators
+    "NE.EXP.GNFS.ZS": "Exports of goods and services (% of GDP)",
+    "NE.IMP.GNFS.ZS": "Imports of goods and services (% of GDP)",
+    "BX.KLT.DINV.WD.GD.ZS": "Foreign direct investment, net inflows (% of GDP)",
+    "BX.TRF.PWKR.DT.GD.ZS": "Personal remittances, received (% of GDP)",
+    "GC.DOD.TOTL.GD.ZS": "Central government debt, total (% of GDP)",
+    "SL.UEM.TOTL.ZS": "Unemployment, total (% of labour force, ILO estimate)",
+    "SL.UEM.1524.ZS": "Youth unemployment (% of labour force 15-24, ILO estimate)",
+    "SP.DYN.LE00.IN": "Life expectancy at birth (years)",
+    "SP.URB.TOTL.IN.ZS": "Urban population (% of total)",
+    "SP.POP.0014.TO.ZS": "Population ages 0-14 (% of total)",
+    "IT.NET.USER.ZS": "Individuals using the Internet (% of population)",
+    "GB.XPD.RSDV.GD.ZS": "Research and development expenditure (% of GDP)",
+    "EG.ELC.ACCS.ZS": "Access to electricity (% of population)",
+    "ER.H2O.FWST.ZS": "Level of water stress (freshwater withdrawal as % of available resources)",
+    "SE.SEC.ENRR": "School enrolment, secondary (% gross)",
 }
 
 class WorldBankWDI(Collector):

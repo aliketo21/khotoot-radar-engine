@@ -37,6 +37,10 @@ class SourceMeta:
     min_interval_s: float = 1.0      # polite rate limit between requests
 
 
+class NotModified(Exception):
+    """The source has not changed since the last successful run; nothing to do."""
+
+
 @dataclass
 class RunStats:
     requests: int = 0
@@ -58,6 +62,12 @@ class Collector:
     schema: pa.DataFrameSchema | None = None
     key: list[str] = []         # dedup key
     partition_col: str | None = "year"
+    # Phase 05 guard: a partition is never replaced by one that lost more than this share of its rows,
+    # so a partial or failed retrieval cannot overwrite valid history. Override per run with allow_shrink.
+    max_shrink: float = 0.10
+    allow_shrink: bool = False
+    # Incremental sources fetch only recent rows: merge them into the stored partition (new rows win on key).
+    merge_existing: bool = False
 
     def __init__(self, out: pathlib.Path):
         self.out = pathlib.Path(out)
@@ -67,6 +77,7 @@ class Collector:
         self._last = 0.0
         self.state_path = self.out / "state" / f"{self.meta.source_id}.json"
         self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
+        self.guarded: list[str] = []
 
     # ---- HTTP -----------------------------------------------------------
     def get(self, url: str, params: dict | None = None, *, stream=False, tries=4, timeout=60,
@@ -96,6 +107,29 @@ class Collector:
                 time.sleep(float(retry_after) if retry_after and retry_after.isdigit() else base * 2 ** attempt)
         raise RuntimeError("unreachable")
 
+    def get_if_changed(self, url: str, **kw) -> requests.Response:
+        """Bulk files: send ETag / Last-Modified from the last run (HTTP 304 -> NotModified) and, when the
+        server has no validators, compare the SHA-256 of the body. Avoids re-processing unchanged datasets."""
+        val = self.state.setdefault("validators", {}).get(url, {})
+        hdr = {}
+        if val.get("etag"): hdr["If-None-Match"] = val["etag"]
+        if val.get("last_modified"): hdr["If-Modified-Since"] = val["last_modified"]
+        r = self.http.get(url, headers=hdr, timeout=kw.get("timeout", 120)) if hdr else None
+        self.stats.requests += 1 if r is not None else 0
+        if r is not None and r.status_code == 304:
+            raise NotModified(f"HTTP 304 for {url}")
+        if r is None or r.status_code != 200:
+            r = self.get(url, **kw)
+        else:
+            self.stats.bytes_in += len(r.content)
+        digest = hashlib.sha256(r.content).hexdigest()
+        if val.get("sha256") == digest:
+            raise NotModified(f"identical content for {url}")
+        self._pending_validators = getattr(self, "_pending_validators", {})
+        self._pending_validators[url] = {"etag": r.headers.get("ETag"), "last_modified": r.headers.get("Last-Modified"),
+                                         "sha256": digest}
+        return r
+
     def download(self, url: str, dest: pathlib.Path) -> pathlib.Path:
         dest.parent.mkdir(parents=True, exist_ok=True)
         r = self.get(url, stream=True, timeout=300)
@@ -114,6 +148,14 @@ class Collector:
         status, err, rows, files = "ok", None, 0, []
         try:
             df = self.fetch()
+            if df is None or len(df) == 0:
+                raise ValueError("empty result refused (nothing written)")
+            missing = [c for c in self.key if c not in df.columns]
+            if missing:
+                raise ValueError(f"key columns missing: {missing}")
+            if self.key and df[self.key].isna().any().any():
+                bad = int(df[self.key].isna().any(axis=1).sum())
+                raise ValueError(f"{bad} rows with null key values refused")
             df["_source_id"] = self.meta.source_id
             df["_retrieved_at"] = retrieved
             before = len(df)
@@ -124,13 +166,29 @@ class Collector:
                 df = self.schema.validate(df, lazy=True)
             files = self.write(df)
             rows = len(df)
+            if self.guarded:
+                status = "partial"
+                err = f"{len(self.guarded)} partition(s) kept: new data had too few rows"
+            if self.state.get("stopped_early"):
+                status = "partial"
+                err = ((err or "") + f" stopped early, resumes next run: {self.state['stopped_early']}")[:2000]
             self.state["last_success"] = retrieved
+            self.state.setdefault("validators", {}).update(getattr(self, "_pending_validators", {}))
+            self.state_path.parent.mkdir(parents=True, exist_ok=True)
+            self.state_path.write_text(json.dumps(self.state, indent=1))
+        except NotModified as e:
+            status, err, dupes = "unchanged", str(e)[:300], 0
+            self.state["last_checked"] = retrieved
             self.state_path.parent.mkdir(parents=True, exist_ok=True)
             self.state_path.write_text(json.dumps(self.state, indent=1))
         except Exception as e:  # recorded, not hidden
             status, err, dupes = "error", f"{type(e).__name__}: {e}"[:2000], 0
+            self.state["last_error"] = retrieved          # keep resumable caches; last_success untouched
+            self.state_path.parent.mkdir(parents=True, exist_ok=True)
+            self.state_path.write_text(json.dumps(self.state, indent=1))
         rep = {"source_id": self.meta.source_id, "engine_version": __version__, "status": status,
                "error": err, "rows": rows, "duplicates_removed": dupes, "files": files,
+               "guarded_partitions": self.guarded,
                "retrieved_at": retrieved, "meta": self.meta.__dict__, **self.stats.report()}
         rp = self.out / "runs" / f"{self.meta.source_id}-{retrieved.replace(':', '')}.json"
         rp.parent.mkdir(parents=True, exist_ok=True)
@@ -148,12 +206,22 @@ class Collector:
             d.mkdir(parents=True, exist_ok=True)
             p = d / "part.parquet"
             tmp = d / ".tmp.parquet"
+            if self.merge_existing and p.exists():
+                import pyarrow.parquet as pq
+                old_df = pq.ParquetFile(p).read().to_pandas()
+                g = pd.concat([old_df.assign(_retrieved_at=g["_retrieved_at"].iloc[0]), g], ignore_index=True)
+                g = g.drop_duplicates(subset=self.key or None, keep="last")
             g.drop(columns=["_retrieved_at"]).sort_values(self.key or list(g.columns[:1])).to_parquet(
                 tmp, index=False, compression="zstd")
             new_hash = hashlib.sha256(tmp.read_bytes()).hexdigest()
             old = d / "provenance.json"
-            if p.exists() and old.exists() and json.loads(old.read_text()).get("sha256") == new_hash:
+            prev = json.loads(old.read_text()) if old.exists() else {}
+            if p.exists() and prev.get("sha256") == new_hash:
                 tmp.unlink()
+                continue
+            if p.exists() and not self.allow_shrink and len(g) < prev.get("rows", 0) * (1 - self.max_shrink):
+                tmp.unlink()                      # keep the valid historical partition
+                self.guarded.append(f"{d.relative_to(self.out)}: {prev.get('rows')} -> {len(g)} rows")
                 continue
             os.replace(tmp, p)
             old.write_text(json.dumps({

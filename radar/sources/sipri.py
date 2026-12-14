@@ -16,7 +16,7 @@ class SipriMilex(Collector):
     SHEETS = {"Constant (2024) US$": "usd_m_constant_2024", "Share of GDP": "share_gdp"}
 
     def fetch(self):
-        raw = self.get(URL, timeout=300).content
+        raw = self.get_if_changed(URL, timeout=300).content
         xl = pd.ExcelFile(io.BytesIO(raw))
         out = []
         for sheet, tag in self.SHEETS.items():
