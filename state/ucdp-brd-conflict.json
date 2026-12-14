@@ -1,3 +1,11 @@
 {
- "last_success": "2026-12-14T20:09:16Z"
+ "last_success": "2026-12-14T22:46:18Z",
+ "validators": {
+  "https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-261-csv.zip": {
+   "etag": "\"1dcf7823d445088\"",
+   "last_modified": "Mon, 08 Jun 2026 20:06:06 GMT",
+   "sha256": "a88c81fb727f10a689ff0084bacf78e6fbfaadbbe925a608f6e7be2f44a6141e"
+  }
+ },
+ "last_checked": "2026-12-14T22:46:22Z"
 }

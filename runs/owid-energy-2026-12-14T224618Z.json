@@ -1,0 +1,28 @@
+{
+ "source_id": "owid-energy",
+ "engine_version": "0.1.0",
+ "status": "unchanged",
+ "error": "HTTP 304 for https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+ "rows": 0,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-14T22:46:18Z",
+ "meta": {
+  "source_id": "owid-energy",
+  "name": "Our World in Data energy dataset (electricity mix from Ember / Energy Institute)",
+  "url": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+  "licence": "CC-BY-4.0",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "Our World in Data energy dataset (CC BY 4.0), based on Ember and the Energy Institute Statistical Review of World Energy",
+  "classification": "public",
+  "min_interval_s": 1
+ },
+ "wall_s": 0.03,
+ "cpu_s": 0.0,
+ "max_rss_mb": 276.6,
+ "requests": 1,
+ "bytes_in": 0,
+ "errors": 0
+}

@@ -1,0 +1,28 @@
+{
+ "source_id": "wikidata-countries",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 204,
+ "duplicates_removed": 7,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-14T22:46:36Z",
+ "meta": {
+  "source_id": "wikidata-countries",
+  "name": "Wikidata sovereign states reference",
+  "url": "https://query.wikidata.org/sparql",
+  "licence": "CC0-1.0",
+  "redistribution": "allowed",
+  "publication": "pending",
+  "citation": "Wikidata (CC0)",
+  "classification": "public",
+  "min_interval_s": 2
+ },
+ "wall_s": 5.79,
+ "cpu_s": 0.01,
+ "max_rss_mb": 816.3,
+ "requests": 1,
+ "bytes_in": 140554,
+ "errors": 0
+}

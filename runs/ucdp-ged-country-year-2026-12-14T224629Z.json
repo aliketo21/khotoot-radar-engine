@@ -1,0 +1,28 @@
+{
+ "source_id": "ucdp-ged-country-year",
+ "engine_version": "0.1.0",
+ "status": "unchanged",
+ "error": "HTTP 304 for https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+ "rows": 0,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-14T22:46:29Z",
+ "meta": {
+  "source_id": "ucdp-ged-country-year",
+  "name": "UCDP GED 26.1 aggregated to country-year",
+  "url": "https://ucdp.uu.se/downloads/ged/ged261-csv.zip",
+  "licence": "CC-BY-4.0",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "UCDP (CC BY 4.0). Davies, Pettersson & Öberg (2026) Organized violence 1989-2025, Journal of Peace Research; Sundberg & Melander (2013). Data from UCDP / DEMSCORE.",
+  "classification": "public",
+  "min_interval_s": 2
+ },
+ "wall_s": 0.7,
+ "cpu_s": 0.0,
+ "max_rss_mb": 816.3,
+ "requests": 1,
+ "bytes_in": 0,
+ "errors": 0
+}
