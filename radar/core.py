@@ -169,6 +169,9 @@ class Collector:
             if self.guarded:
                 status = "partial"
                 err = f"{len(self.guarded)} partition(s) kept: new data had too few rows"
+            if self.state.get("stopped_early"):
+                status = "partial"
+                err = ((err or "") + f" stopped early, resumes next run: {self.state['stopped_early']}")[:2000]
             self.state["last_success"] = retrieved
             self.state.setdefault("validators", {}).update(getattr(self, "_pending_validators", {}))
             self.state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -180,6 +183,9 @@ class Collector:
             self.state_path.write_text(json.dumps(self.state, indent=1))
         except Exception as e:  # recorded, not hidden
             status, err, dupes = "error", f"{type(e).__name__}: {e}"[:2000], 0
+            self.state["last_error"] = retrieved          # keep resumable caches; last_success untouched
+            self.state_path.parent.mkdir(parents=True, exist_ok=True)
+            self.state_path.write_text(json.dumps(self.state, indent=1))
         rep = {"source_id": self.meta.source_id, "engine_version": __version__, "status": status,
                "error": err, "rows": rows, "duplicates_removed": dupes, "files": files,
                "guarded_partitions": self.guarded,

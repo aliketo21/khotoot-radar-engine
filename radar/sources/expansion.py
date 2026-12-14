@@ -1,6 +1,7 @@
 """Phase 05 expansion collectors (public, keyless, redistributable with attribution or public domain).
 Each one was chosen for institutional usefulness, licence, technical reliability and zero cost."""
 import io, re, zipfile
+import requests
 import pandas as pd
 from ..core import Collector, SourceMeta
 
@@ -141,22 +142,35 @@ class ArxivAICounts(Collector):
     CATS = ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO", "cs.CR"]
     meta = SourceMeta("arxiv-ai-counts", "arXiv yearly submission counts, AI-related categories", API, "CC0-1.0 (metadata)",
                       "allowed", "pending", "arXiv API (metadata CC0). Thank you to arXiv for use of its open access interoperability.",
-                      min_interval_s=3.1)
+                      min_interval_s=6.0)
     key = ["category", "year"]
 
     def fetch(self):
         import datetime as dt
         rows, last = [], dt.date.today().year
         done = self.state.get("closed_years", {})          # finished years never change: do not re-query them
+        stopped = None
         for cat in self.CATS:
             for y in range(2010, last + 1):
                 if str(y) in done.get(cat, {}) and y < last:
                     rows.append({"category": cat, "year": y, "submissions": done[cat][str(y)]}); continue
+                if stopped:
+                    continue
                 q = f"cat:{cat} AND submittedDate:[{y}01010000 TO {y}12312359]"
-                t = self.get(self.API, params={"search_query": q, "start": 0, "max_results": 1}, timeout=60, tries=4).text
+                try:
+                    t = self.get(self.API, params={"search_query": q, "start": 0, "max_results": 1}, timeout=60, tries=3).text
+                except requests.HTTPError as e:              # rate limited: keep what we have, resume next run
+                    stopped = str(e); continue
                 n = int(re.search(r"<opensearch:totalResults[^>]*>(\d+)<", t).group(1))
                 rows.append({"category": cat, "year": y, "submissions": n})
                 if y < last: done.setdefault(cat, {})[str(y)] = n
         self.state["closed_years"] = done
+        self.state["stopped_early"] = stopped
+        if stopped:
+            # only complete categories are written; the rest resume from the cache next run
+            full = {c for c in self.CATS if all(str(y) in done.get(c, {}) for y in range(2010, last))}
+            rows = [r for r in rows if r["category"] in full]
+            if not rows:
+                raise RuntimeError(f"arXiv rate limited before any category completed ({stopped}); cache kept")
         df = pd.DataFrame(rows); df["partial_year"] = df["year"] == last
         return df
