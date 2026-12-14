@@ -1,0 +1,165 @@
+"""Shared collector machinery: HTTP with rate limits and retries, validation, dedup,
+Parquet partitions, provenance, incremental state and resource reporting."""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import os
+import pathlib
+import resource
+import time
+from dataclasses import dataclass, field
+
+import pandas as pd
+import pandera as pa
+import requests
+
+from . import USER_AGENT, __version__
+
+UTC = dt.timezone.utc
+
+
+def now() -> str:
+    return dt.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+@dataclass
+class SourceMeta:
+    source_id: str              # registry id
+    name: str
+    url: str
+    licence: str                # SPDX or terms name
+    redistribution: str         # allowed | attribution-required | internal-only | ...
+    publication: str            # public-approved | pending | internal-only
+    citation: str
+    classification: str = "public"   # public | internal | restricted
+    min_interval_s: float = 1.0      # polite rate limit between requests
+
+
+@dataclass
+class RunStats:
+    requests: int = 0
+    bytes_in: int = 0
+    errors: int = 0
+    started: float = field(default_factory=time.time)
+    cpu0: float = field(default_factory=time.process_time)
+
+    def report(self) -> dict:
+        ru = resource.getrusage(resource.RUSAGE_SELF)
+        return {"wall_s": round(time.time() - self.started, 2),
+                "cpu_s": round(time.process_time() - self.cpu0, 2),
+                "max_rss_mb": round(ru.ru_maxrss / 1024, 1),
+                "requests": self.requests, "bytes_in": self.bytes_in, "errors": self.errors}
+
+
+class Collector:
+    meta: SourceMeta
+    schema: pa.DataFrameSchema | None = None
+    key: list[str] = []         # dedup key
+    partition_col: str | None = "year"
+
+    def __init__(self, out: pathlib.Path):
+        self.out = pathlib.Path(out)
+        self.stats = RunStats()
+        self.http = requests.Session()
+        self.http.headers["User-Agent"] = USER_AGENT
+        self._last = 0.0
+        self.state_path = self.out / "state" / f"{self.meta.source_id}.json"
+        self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
+
+    # ---- HTTP -----------------------------------------------------------
+    def get(self, url: str, params: dict | None = None, *, stream=False, tries=4, timeout=60,
+            headers: dict | None = None) -> requests.Response:
+        for attempt in range(tries):
+            wait = self.meta.min_interval_s - (time.time() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.time()
+            self.stats.requests += 1
+            try:
+                r = self.http.get(url, params=params, timeout=timeout, stream=stream, headers=headers)
+                if r.status_code in (429, 500, 502, 503, 504):
+                    raise requests.HTTPError(f"{r.status_code}", response=r)
+                r.raise_for_status()
+                if not stream:
+                    self.stats.bytes_in += len(r.content)
+                return r
+            except requests.RequestException as e:
+                self.stats.errors += 1
+                retry_after = getattr(getattr(e, "response", None), "headers", {}).get("Retry-After")
+                if attempt == tries - 1 or (getattr(e, "response", None) is not None
+                                             and e.response.status_code in (400, 401, 403, 404)):
+                    raise
+                time.sleep(float(retry_after) if retry_after and retry_after.isdigit() else 2 ** attempt * 2)
+        raise RuntimeError("unreachable")
+
+    def download(self, url: str, dest: pathlib.Path) -> pathlib.Path:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        r = self.get(url, stream=True, timeout=300)
+        with open(dest, "wb") as fh:
+            for chunk in r.iter_content(1 << 20):
+                fh.write(chunk)
+                self.stats.bytes_in += len(chunk)
+        return dest
+
+    # ---- pipeline -------------------------------------------------------
+    def fetch(self) -> pd.DataFrame:  # implemented per source
+        raise NotImplementedError
+
+    def run(self) -> dict:
+        retrieved = now()
+        status, err, rows, files = "ok", None, 0, []
+        try:
+            df = self.fetch()
+            df["_source_id"] = self.meta.source_id
+            df["_retrieved_at"] = retrieved
+            before = len(df)
+            if self.key:
+                df = df.drop_duplicates(subset=self.key, keep="last")
+            dupes = before - len(df)
+            if self.schema is not None:
+                df = self.schema.validate(df, lazy=True)
+            files = self.write(df)
+            rows = len(df)
+            self.state["last_success"] = retrieved
+            self.state_path.parent.mkdir(parents=True, exist_ok=True)
+            self.state_path.write_text(json.dumps(self.state, indent=1))
+        except Exception as e:  # recorded, not hidden
+            status, err, dupes = "error", f"{type(e).__name__}: {e}"[:2000], 0
+        rep = {"source_id": self.meta.source_id, "engine_version": __version__, "status": status,
+               "error": err, "rows": rows, "duplicates_removed": dupes, "files": files,
+               "retrieved_at": retrieved, "meta": self.meta.__dict__, **self.stats.report()}
+        rp = self.out / "runs" / f"{self.meta.source_id}-{retrieved.replace(':', '')}.json"
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(rep, indent=1, ensure_ascii=False, default=str))
+        return rep
+
+    def write(self, df: pd.DataFrame) -> list[str]:
+        """Immutable-ish partitions: data/<source>/<partition>=<v>/part.parquet, rewritten only
+        when content changes (sha256 compared), plus a provenance sidecar per file."""
+        base = self.out / "data" / self.meta.source_id
+        groups = df.groupby(self.partition_col) if self.partition_col and self.partition_col in df else [("all", df)]
+        written = []
+        for val, g in groups:
+            d = base / (f"{self.partition_col}={val}" if self.partition_col and self.partition_col in df else "all")
+            d.mkdir(parents=True, exist_ok=True)
+            p = d / "part.parquet"
+            tmp = d / ".tmp.parquet"
+            g.drop(columns=["_retrieved_at"]).sort_values(self.key or list(g.columns[:1])).to_parquet(
+                tmp, index=False, compression="zstd")
+            new_hash = hashlib.sha256(tmp.read_bytes()).hexdigest()
+            old = d / "provenance.json"
+            if p.exists() and old.exists() and json.loads(old.read_text()).get("sha256") == new_hash:
+                tmp.unlink()
+                continue
+            os.replace(tmp, p)
+            old.write_text(json.dumps({
+                "file": "part.parquet", "sha256": new_hash, "rows": len(g),
+                "source_id": self.meta.source_id, "source_url": self.meta.url,
+                "licence": self.meta.licence, "redistribution": self.meta.redistribution,
+                "publication": self.meta.publication, "classification": self.meta.classification,
+                "citation": self.meta.citation, "retrieved_at": g["_retrieved_at"].iloc[0],
+                "engine_version": __version__}, indent=1, ensure_ascii=False))
+            written.append(str(p.relative_to(self.out)))
+        return written

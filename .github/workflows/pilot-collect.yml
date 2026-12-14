@@ -1,0 +1,63 @@
+# Phase 04 pilot: MANUAL ONLY. Public, redistributable sources only (enforced by --public-only).
+# Output is committed to the unprotected branch `pilot-data`, never to main.
+name: pilot-collect
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Space-separated source ids, or 'all'"
+        default: "all"
+      dlt_eval:
+        description: "Also run the dlt evaluation"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: pilot-collect
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
+        with: { python-version: "3.12" }
+      - name: Install pinned dependencies
+        run: |
+          /usr/bin/time -v pip install --disable-pip-version-check -q -r requirements.txt 2> pip-time.txt
+          grep -E "Elapsed|Maximum resident" pip-time.txt
+      - name: Offline tests
+        run: python -m tests.test_core
+      - name: Restore previous pilot data (incremental)
+        run: |
+          if git fetch origin pilot-data --depth=1; then git worktree add -B pilot-data out FETCH_HEAD
+          else git worktree add --orphan -b pilot-data out; fi
+      - name: Collect
+        run: |
+          /usr/bin/time -v python -m radar.run --public-only --out out ${{ inputs.sources }} 2> collect-time.txt | tee collect.log
+          grep -E "Elapsed|Maximum resident|User time|System time" collect-time.txt
+      - name: dlt evaluation
+        if: ${{ inputs.dlt_eval }}
+        run: python -m radar.dlt_eval | tee out/runs/dlt-eval-$(date -u +%Y%m%dT%H%M%SZ).json || true
+      - name: DuckDB catalogue check
+        run: python -m radar.catalog out
+      - name: Resource summary
+        run: |
+          mkdir -p out/runs
+          python - <<'PY'
+          import json, re, datetime
+          t = open("collect-time.txt").read()
+          g = lambda k: re.search(k + r": (.+)", t).group(1).strip()
+          json.dump({"run_id": "${{ github.run_id }}", "at": datetime.datetime.utcnow().isoformat(),
+                     "elapsed": g("Elapsed \\(wall clock\\) time \\(h:mm:ss or m:ss\\)"),
+                     "user_s": g("User time \\(seconds\\)"), "sys_s": g("System time \\(seconds\\)"),
+                     "max_rss_kb": g("Maximum resident set size \\(kbytes\\)")},
+                    open("out/runs/workflow-${{ github.run_id }}.json", "w"), indent=1)
+          PY
+          du -sh out/data || true
+      - name: Commit to pilot-data branch
+        run: |
+          cd out
+          git config user.name "radar-pilot[bot]"; git config user.email "radar-pilot@users.noreply.github.com"
+          git add -A && git commit -qm "pilot data run ${{ github.run_id }}" || echo "no changes"
+          git push -q origin HEAD:pilot-data
