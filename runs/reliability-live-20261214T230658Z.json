@@ -1,0 +1,25 @@
+[
+ {
+  "source_id": "arxiv-ai-counts",
+  "run1": {
+   "status": "error",
+   "rows": 0,
+   "wall_s": 242.76,
+   "requests": 48,
+   "bytes_in": 127038,
+   "error": "HTTPError: 429"
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "error",
+   "rows": 0,
+   "wall_s": 241.73,
+   "requests": 48,
+   "bytes_in": 127038,
+   "error": "HTTPError: 429"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 0,
+  "idempotent": false
+ }
+]
