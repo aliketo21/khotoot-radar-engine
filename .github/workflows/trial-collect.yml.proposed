@@ -1,0 +1,53 @@
+# PROPOSED 30-day supervised trial (engine, PUBLIC repo: Actions minutes are free). NOT ACTIVE until the founder
+# approves and this file is renamed to trial-collect.yml through a merged PR. Self-disables on TRIAL_END.
+name: trial-collect
+on:
+  schedule:
+    - cron: "17 3 * * *"    # daily 06:17 Baghdad: media attention + FX
+    - cron: "37 3 * * 1"    # weekly Mon 06:37: economy, energy, climate, AI/science, humanitarian (conditional downloads)
+    - cron: "57 3 1 * *"    # monthly 1st 06:57: conflict datasets, reference data
+  workflow_dispatch:
+    inputs:
+      group: { description: "daily | weekly | monthly", default: "daily" }
+permissions: { contents: write, actions: write }
+concurrency: trial-collect
+env:
+  TRIAL_START: "2026-12-15"
+  TRIAL_END: "2027-01-14"
+  MINUTE_CAP: "900"   # public minutes are free; cap guards against runaway loops anyway
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
+        with: { python-version: "3.12" }
+      - id: guard
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: python tools/budget_guard.py ${{ github.repository }} trial-collect.yml $TRIAL_START $TRIAL_END $MINUTE_CAP
+      - id: pick
+        if: steps.guard.outputs.proceed == 'true'
+        run: |
+          G="${{ inputs.group }}"
+          case "${{ github.event.schedule }}" in "17 3 * * *") G=daily;; "37 3 * * 1") G=weekly;; "57 3 1 * *") G=monthly;; esac
+          case "$G" in
+            daily)   S="gdelt-doc-timeline ecb-fx";;
+            weekly)  S="worldbank-wdi wb-commodity-prices owid-energy owid-co2 epoch-ai-models arxiv-ai-counts unhcr-population wikimedia-pageviews nasa-gistemp";;
+            monthly) S="ucdp-ged-country-year ucdp-brd-conflict ucdp-prio-acd wikidata-countries";;
+          esac
+          echo "sources=$S" >> $GITHUB_OUTPUT
+      - if: steps.guard.outputs.proceed == 'true'
+        run: |
+          set -o pipefail
+          pip install -q --disable-pip-version-check -r requirements.txt
+          python -m tests.test_core && python -m tests.test_reliability > /dev/null
+          if git fetch origin pilot-data --depth=1; then git worktree add -B pilot-data out FETCH_HEAD; else git worktree add --orphan -b pilot-data out; fi
+          python -m radar.run --public-only --out out ${{ steps.pick.outputs.sources }} | tee collect.log
+          ! grep -q '"status": "error"' collect.log || echo "::warning::one or more sources failed; history kept"
+      - if: steps.guard.outputs.proceed == 'true'
+        run: |
+          cd out
+          git config user.name "radar-trial[bot]"; git config user.email "radar-trial@users.noreply.github.com"
+          git add -A && git commit -qm "trial ${{ steps.pick.outputs.sources }} run ${{ github.run_id }}" || echo "no changes"
+          git push -q origin HEAD:pilot-data
