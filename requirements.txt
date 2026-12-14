@@ -1,0 +1,12 @@
+# Collection engine v0.1: pinned. Reviewed: all are widely used PyPI packages with permissive licences.
+requests==2.32.3          # Apache-2.0
+feedparser==6.0.11        # BSD-2
+trafilatura==2.0.0        # Apache-2.0
+pandera==0.22.1           # MIT
+duckdb==1.1.3             # MIT
+pyarrow==18.1.0           # Apache-2.0
+pandas==2.2.3             # BSD-3
+openpyxl==3.1.5           # MIT
+datasketch==1.6.5         # MIT
+dlt[duckdb]==1.33.0       # Apache-2.0 (evaluated on one source)
+psutil==6.1.0             # BSD-3
