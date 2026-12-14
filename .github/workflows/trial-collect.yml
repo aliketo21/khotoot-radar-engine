@@ -1,5 +1,5 @@
-# PROPOSED 30-day supervised trial (engine, PUBLIC repo: Actions minutes are free). NOT ACTIVE until the founder
-# approves and this file is renamed to trial-collect.yml through a merged PR. Self-disables on TRIAL_END.
+# 30-day supervised trial (engine, PUBLIC repo: Actions minutes are free). ACTIVATED 15 Dec 2026 after founder approval
+# (decision card, 02:31 Baghdad). 30 days in Baghdad time (15 Dec - 13 Jan); self-disables after day 30 or before the minute cap; fails closed.
 name: trial-collect
 on:
   schedule:
@@ -13,8 +13,9 @@ permissions: { contents: write, actions: write }
 concurrency: trial-collect
 env:
   TRIAL_START: "2026-12-15"
-  TRIAL_END: "2027-01-14"
+  TRIAL_DAYS: "30"    # day 1 = 15 Dec (Baghdad); last day 13 Jan; first run on 14 Jan disables the workflow
   MINUTE_CAP: "900"   # public minutes are free; cap guards against runaway loops anyway
+  JOB_TIMEOUT: "40"   # must equal timeout-minutes below; reserved before each run
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -23,9 +24,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
       - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b  # v5.3.0
         with: { python-version: "3.12" }
+      - name: Guard self-test (offline, 14 cases; a failure stops the job before any collection)
+        run: python -I tests/test_budget_guard.py > guard-selftest.jsonl && tail -1 guard-selftest.jsonl
       - id: guard
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: python tools/budget_guard.py ${{ github.repository }} trial-collect.yml $TRIAL_START $TRIAL_END $MINUTE_CAP
+        run: python tools/budget_guard.py ${{ github.repository }} trial-collect.yml $TRIAL_START $TRIAL_DAYS $MINUTE_CAP $JOB_TIMEOUT
       - id: pick
         if: steps.guard.outputs.proceed == 'true'
         run: |
