@@ -1,0 +1,209 @@
+[
+ {
+  "source_id": "ucdp-prio-acd",
+  "run1": {
+   "status": "ok",
+   "rows": 2816,
+   "wall_s": 2.2,
+   "requests": 1,
+   "bytes_in": 45955,
+   "error": null
+  },
+  "run1_partitions_changed": 80,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 1.29,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 80,
+  "idempotent": true
+ },
+ {
+  "source_id": "owid-co2",
+  "run1": {
+   "status": "ok",
+   "rows": 28098,
+   "wall_s": 0.66,
+   "requests": 1,
+   "bytes_in": 15242657,
+   "error": null
+  },
+  "run1_partitions_changed": 126,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.05,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 126,
+  "idempotent": true
+ },
+ {
+  "source_id": "nasa-gistemp",
+  "run1": {
+   "status": "ok",
+   "rows": 1763,
+   "wall_s": 0.63,
+   "requests": 1,
+   "bytes_in": 12890,
+   "error": null
+  },
+  "run1_partitions_changed": 15,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.34,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 15,
+  "idempotent": true
+ },
+ {
+  "source_id": "epoch-ai-models",
+  "run1": {
+   "status": "ok",
+   "rows": 3723,
+   "wall_s": 0.71,
+   "requests": 1,
+   "bytes_in": 6970950,
+   "error": null
+  },
+  "run1_partitions_changed": 66,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.08,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://epoch.ai/data/all_ai_models.csv"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 66,
+  "idempotent": true
+ },
+ {
+  "source_id": "wb-commodity-prices",
+  "run1": {
+   "status": "ok",
+   "rows": 50587,
+   "wall_s": 1.02,
+   "requests": 1,
+   "bytes_in": 588632,
+   "error": null
+  },
+  "run1_partitions_changed": 67,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.05,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 67,
+  "idempotent": true
+ },
+ {
+  "source_id": "ecb-fx",
+  "run1": {
+   "status": "ok",
+   "rows": 222601,
+   "wall_s": 1.89,
+   "requests": 1,
+   "bytes_in": 645058,
+   "error": null
+  },
+  "run1_partitions_changed": 28,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.51,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 28,
+  "idempotent": true
+ },
+ {
+  "source_id": "arxiv-ai-counts",
+  "run1": {
+   "status": "error",
+   "rows": 0,
+   "wall_s": 16.03,
+   "requests": 4,
+   "bytes_in": 0,
+   "error": "HTTPError: 500"
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "error",
+   "rows": 0,
+   "wall_s": 20.79,
+   "requests": 4,
+   "bytes_in": 0,
+   "error": "HTTPError: 500"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 0,
+  "idempotent": false
+ },
+ {
+  "source_id": "worldbank-wdi",
+  "run1": {
+   "status": "ok",
+   "rows": 403788,
+   "wall_s": 22.79,
+   "requests": 23,
+   "bytes_in": 2155278,
+   "error": null
+  },
+  "run1_partitions_changed": 66,
+  "run2": {
+   "status": "ok",
+   "rows": 403788,
+   "wall_s": 22.75,
+   "requests": 23,
+   "bytes_in": 2155278,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 66,
+  "idempotent": true
+ },
+ {
+  "source_id": "gdelt-doc-timeline",
+  "run1": {
+   "status": "ok",
+   "rows": 7170,
+   "wall_s": 174.29,
+   "requests": 7,
+   "bytes_in": 425479,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "ok",
+   "rows": 14,
+   "wall_s": 153.52,
+   "requests": 7,
+   "bytes_in": 1308,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 10,
+  "idempotent": true
+ }
+]

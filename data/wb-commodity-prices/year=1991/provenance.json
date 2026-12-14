@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "669d859260bf8c8c74aa53abc70f4b1864672ca4b37ee1f8d75b93c764682916",
+ "rows": 768,
+ "source_id": "wb-commodity-prices",
+ "source_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+ "licence": "CC-BY-4.0",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "World Bank, Commodity Price Data (The Pink Sheet), CC BY 4.0 under the World Bank data access policy",
+ "retrieved_at": "2026-12-14T22:48:48Z",
+ "engine_version": "0.1.0"
+}

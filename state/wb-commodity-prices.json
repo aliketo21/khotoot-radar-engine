@@ -1,0 +1,11 @@
+{
+ "validators": {
+  "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx": {
+   "etag": null,
+   "last_modified": "Wed, 02 Dec 2026 20:08:47 GMT",
+   "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14"
+  }
+ },
+ "last_success": "2026-12-14T22:48:48Z",
+ "last_checked": "2026-12-14T22:48:51Z"
+}

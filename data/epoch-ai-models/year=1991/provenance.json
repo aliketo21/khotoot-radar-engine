@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "92b12927e57c375b6c0b0b3e8b595079446bc5b8cd3c25340f2f7e1128e2d303",
+ "rows": 3,
+ "source_id": "epoch-ai-models",
+ "source_url": "https://epoch.ai/data/all_ai_models.csv",
+ "licence": "CC-BY-4.0",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "Epoch AI, 'Data on AI Models' (CC BY). https://epoch.ai/data/ai-models",
+ "retrieved_at": "2026-12-14T22:48:46Z",
+ "engine_version": "0.1.0"
+}

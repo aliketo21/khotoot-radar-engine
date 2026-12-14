@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "a76aa75874b63b0b8577ab9551cc779fa1d00374b87892df6a92a858b700d262",
+ "rows": 223,
+ "source_id": "owid-co2",
+ "source_url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+ "licence": "CC-BY-4.0",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "Our World in Data, CO2 and Greenhouse Gas Emissions dataset (CC BY 4.0), based on the Global Carbon Project and others",
+ "retrieved_at": "2026-12-14T22:48:40Z",
+ "engine_version": "0.1.0"
+}

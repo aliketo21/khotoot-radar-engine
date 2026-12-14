@@ -1,0 +1,11 @@
+{
+ "validators": {
+  "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv": {
+   "etag": "W/\"2b43e7d4ccad16e5c1bd6245d73dfac14fdd4e1a980804a29bc39f66e4415edf\"",
+   "last_modified": null,
+   "sha256": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7"
+  }
+ },
+ "last_success": "2026-12-14T22:48:40Z",
+ "last_checked": "2026-12-14T22:48:42Z"
+}

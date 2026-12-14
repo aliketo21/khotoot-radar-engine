@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "ef95e5610a1f182b07397b86b02d1571cfc37a5d7cdc4b8de1256e43eb5dc65a",
+ "rows": 26,
+ "source_id": "ucdp-prio-acd",
+ "source_url": "https://ucdp.uu.se/downloads/ucdpprio/ucdp-prio-acd-261-csv.zip",
+ "licence": "CC-BY-4.0",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "UCDP/PRIO Armed Conflict Dataset 26.1 (CC BY 4.0); Gleditsch et al. (2002); Davies, Pettersson & Öberg (2026)",
+ "retrieved_at": "2026-12-14T22:48:34Z",
+ "engine_version": "0.1.0"
+}

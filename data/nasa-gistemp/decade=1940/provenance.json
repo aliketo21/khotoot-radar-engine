@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "1cc0046c0a5507a49abe3be7036aa5ba344401b5db0388d98a499350d67aa32d",
+ "rows": 120,
+ "source_id": "nasa-gistemp",
+ "source_url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+ "licence": "US-Government-Public-Domain",
+ "redistribution": "allowed",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "GISTEMP Team (2026): GISS Surface Temperature Analysis (GISTEMP), version 4. NASA GISS.",
+ "retrieved_at": "2026-12-14T22:48:43Z",
+ "engine_version": "0.1.0"
+}

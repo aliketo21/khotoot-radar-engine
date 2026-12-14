@@ -1,7 +1,7 @@
 {
  "file": "part.parquet",
- "sha256": "6b902eca2d09444e8cbadb88dfea48efc00ceeac5ec75954bc69291fea8f2b93",
- "rows": 2128,
+ "sha256": "f3b1fa64572e6c223cb0dd5326d0be1be957a702520bdf57f49294b12a05e54c",
+ "rows": 6118,
  "source_id": "worldbank-wdi",
  "source_url": "https://api.worldbank.org/v2/",
  "licence": "CC-BY-4.0",
@@ -9,6 +9,6 @@
  "publication": "pending",
  "classification": "public",
  "citation": "The World Bank, World Development Indicators (CC BY 4.0). Military expenditure series originate from SIPRI.",
- "retrieved_at": "2026-12-14T20:23:26Z",
+ "retrieved_at": "2026-12-14T22:49:35Z",
  "engine_version": "0.1.0"
 }

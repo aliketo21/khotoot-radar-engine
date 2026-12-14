@@ -1,0 +1,11 @@
+{
+ "validators": {
+  "https://epoch.ai/data/all_ai_models.csv": {
+   "etag": "W/\"0405823340c43df978598fb30267af04\"",
+   "last_modified": null,
+   "sha256": "ce65b2aafdb0437786ba4748671948bf5f4b27ce1ecfb2118bc07c42c1f3931d"
+  }
+ },
+ "last_success": "2026-12-14T22:48:46Z",
+ "last_checked": "2026-12-14T22:48:48Z"
+}
