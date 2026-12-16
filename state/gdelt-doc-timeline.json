@@ -1,12 +1,10 @@
 {
- "last_success": "2026-12-15T23:09:49Z",
- "failed_queries": {
-  "iraq_water": "HTTPError: 429",
-  "iraq_oil": "HTTPError: 429"
- },
+ "last_success": "2026-12-16T14:25:50Z",
+ "failed_queries": {},
  "last_date": {
-  "iraq_elections": "20261215",
-  "iraq_oil": "20261213"
+  "iraq_elections": "20261216",
+  "iraq_oil": "20261216",
+  "iraq_water": "20261216"
  },
  "validators": {}
 }
