@@ -1,6 +1,6 @@
 {
  "file": "part.parquet",
- "sha256": "3dabd185fd6df56476a6498aafbf4e68af9b887693a1e8e528b77772eaa2984b",
+ "sha256": "23d3bce8df5ca77459f3c04f6787fecf55093ab4600c8cfddbea6783a5402bc6",
  "rows": 966,
  "source_id": "gdelt-doc-timeline",
  "source_url": "https://api.gdeltproject.org/api/v2/doc/doc",
@@ -9,6 +9,6 @@
  "publication": "pending",
  "classification": "public",
  "citation": "The GDELT Project, https://www.gdeltproject.org/",
- "retrieved_at": "2026-12-16T14:25:50Z",
+ "retrieved_at": "2026-12-17T09:53:26Z",
  "engine_version": "0.1.0"
 }

@@ -2,10 +2,10 @@
  "validators": {
   "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip": {
    "etag": null,
-   "last_modified": "Tue, 15 Dec 2026 14:56:31 GMT",
-   "sha256": "956a414648d49a8728a43213c07bf9ffdd4d7cd5774ee0186166f6a7e4a729ae"
+   "last_modified": "Wed, 16 Dec 2026 14:56:20 GMT",
+   "sha256": "af8620e55b6d0d820d1085427367a362e09e8c07bf3ae2fde44f9d3e0e878f86"
   }
  },
- "last_success": "2026-12-15T23:12:51Z",
+ "last_success": "2026-12-17T09:55:24Z",
  "last_checked": "2026-12-16T14:28:23Z"
 }
