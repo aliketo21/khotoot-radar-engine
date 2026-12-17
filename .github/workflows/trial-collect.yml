@@ -1,5 +1,6 @@
-# 30-day supervised trial (engine, PUBLIC repo: Actions minutes are free). ACTIVATED 15 Dec 2026 after founder approval
-# (decision card, 02:31 Baghdad). 30 days in Baghdad time (15 Dec - 13 Jan); self-disables after day 30 or before the minute cap; fails closed.
+# Public statistics collection (engine, PUBLIC repo: Actions minutes are free). Started 15 Dec 2026 as a 30-day trial;
+# made PERMANENT in Phase 06 (founder request 17 Dec 2026: "ensure automatic collection continues"). The guard now runs
+# with a monthly window: it counts this month's minutes only (cap below) and never reaches an end date; still fails closed.
 name: trial-collect
 on:
   schedule:
@@ -12,9 +13,8 @@ on:
 permissions: { contents: write, actions: write }
 concurrency: trial-collect
 env:
-  TRIAL_START: "2026-12-15"
-  TRIAL_DAYS: "30"    # day 1 = 15 Dec (Baghdad); last day 13 Jan; first run on 14 Jan disables the workflow
-  MINUTE_CAP: "900"   # public minutes are free; cap guards against runaway loops anyway
+  TRIAL_DAYS: "36500" # permanent (Phase 06): the window starts on the 1st of each month, so it never ends
+  MINUTE_CAP: "900"   # per MONTH; public minutes are free, the cap only guards against runaway loops
   JOB_TIMEOUT: "40"   # must equal timeout-minutes below; reserved before each run
 jobs:
   collect:
@@ -28,7 +28,7 @@ jobs:
         run: python -I tests/test_budget_guard.py > guard-selftest.jsonl && tail -1 guard-selftest.jsonl
       - id: guard
         env: { GH_TOKEN: "${{ github.token }}" }
-        run: python tools/budget_guard.py ${{ github.repository }} trial-collect.yml $TRIAL_START $TRIAL_DAYS $MINUTE_CAP $JOB_TIMEOUT
+        run: python tools/budget_guard.py ${{ github.repository }} trial-collect.yml $(TZ=Asia/Baghdad date +%Y-%m-01) $TRIAL_DAYS $MINUTE_CAP $JOB_TIMEOUT
       - id: pick
         if: steps.guard.outputs.proceed == 'true'
         run: |
@@ -39,7 +39,7 @@ jobs:
             weekly)  S="worldbank-wdi wb-commodity-prices owid-energy owid-co2 epoch-ai-models arxiv-ai-counts unhcr-population wikimedia-pageviews nasa-gistemp";;
             monthly) S="ucdp-ged-country-year ucdp-brd-conflict ucdp-prio-acd wikidata-countries";;
           esac
-          echo "sources=$S" >> $GITHUB_OUTPUT
+          echo "sources=$S" >> $GITHUB_OUTPUT; echo "group=$G" >> $GITHUB_OUTPUT
       - if: steps.guard.outputs.proceed == 'true'
         run: |
           set -o pipefail
@@ -53,4 +53,10 @@ jobs:
           cd out
           git config user.name "radar-trial[bot]"; git config user.email "radar-trial@users.noreply.github.com"
           git add -A && git commit -qm "trial ${{ steps.pick.outputs.sources }} run ${{ github.run_id }}" || echo "no changes"
-          git push -q origin HEAD:pilot-data
+          if [ "${{ steps.pick.outputs.group }}" = "monthly" ]; then
+            # Phase 06: keep the public data branch small for years. Statistical sources re-publish whole series, so only the
+            # latest snapshot is needed; once a month the branch is squashed to one commit (data files unchanged).
+            git checkout -q --orphan squashed && git commit -qm "pilot-data snapshot $(date -u +%Y-%m-%d) (monthly squash)" && git push -q -f origin HEAD:pilot-data
+          else
+            git push -q origin HEAD:pilot-data
+          fi
