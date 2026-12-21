@@ -1,0 +1,28 @@
+{
+ "source_id": "nasa-gistemp",
+ "engine_version": "0.1.0",
+ "status": "unchanged",
+ "error": "HTTP 304 for https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+ "rows": 0,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-21T11:10:59Z",
+ "meta": {
+  "source_id": "nasa-gistemp",
+  "name": "NASA GISTEMP v4 global temperature anomaly",
+  "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+  "licence": "US-Government-Public-Domain",
+  "redistribution": "allowed",
+  "publication": "pending",
+  "citation": "GISTEMP Team (2026): GISS Surface Temperature Analysis (GISTEMP), version 4. NASA GISS.",
+  "classification": "public",
+  "min_interval_s": 1.0
+ },
+ "wall_s": 0.22,
+ "cpu_s": 0.0,
+ "max_rss_mb": 248.3,
+ "requests": 1,
+ "bytes_in": 0,
+ "errors": 0
+}

@@ -1,6 +1,6 @@
 {
  "file": "part.parquet",
- "sha256": "741d30e54f0f74a0384dbe68d41ddc44f67bc10f716824bd7329712281122f38",
+ "sha256": "d6d406a57971ff698899a4a0d5e0bf0c788efd1734ae9428e60d9509656948e6",
  "rows": 591,
  "source_id": "epoch-ai-models",
  "source_url": "https://epoch.ai/data/all_ai_models.csv",
@@ -9,6 +9,6 @@
  "publication": "pending",
  "classification": "public",
  "citation": "Epoch AI, 'Data on AI Models' (CC BY). https://epoch.ai/data/ai-models",
- "retrieved_at": "2026-12-14T22:48:46Z",
+ "retrieved_at": "2026-12-21T11:09:52Z",
  "engine_version": "0.1.0"
 }

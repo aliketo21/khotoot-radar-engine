@@ -1,0 +1,28 @@
+{
+ "source_id": "owid-co2",
+ "engine_version": "0.1.0",
+ "status": "unchanged",
+ "error": "HTTP 304 for https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+ "rows": 0,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-21T11:09:51Z",
+ "meta": {
+  "source_id": "owid-co2",
+  "name": "Our World in Data CO2 and greenhouse gas emissions",
+  "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+  "licence": "CC-BY-4.0",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "Our World in Data, CO2 and Greenhouse Gas Emissions dataset (CC BY 4.0), based on the Global Carbon Project and others",
+  "classification": "public",
+  "min_interval_s": 1.0
+ },
+ "wall_s": 1.2,
+ "cpu_s": 0.0,
+ "max_rss_mb": 248.3,
+ "requests": 1,
+ "bytes_in": 0,
+ "errors": 0
+}
