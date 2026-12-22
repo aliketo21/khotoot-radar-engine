@@ -1,7 +1,7 @@
 {
  "file": "part.parquet",
- "sha256": "9b118e0c9ae725a012bf4e57664afdc7d74bd2a0f518a624420f07b72e640698",
- "rows": 7192,
+ "sha256": "296f177b79c03a30559b1dd0720377493298788b46c73db7171559d3fcc95957",
+ "rows": 7221,
  "source_id": "ecb-fx",
  "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
  "licence": "ECB reuse terms (free, source must be cited)",
@@ -9,6 +9,6 @@
  "publication": "pending",
  "classification": "public",
  "citation": "Source: European Central Bank, euro foreign exchange reference rates",
- "retrieved_at": "2026-12-19T09:17:33Z",
+ "retrieved_at": "2026-12-22T10:20:48Z",
  "engine_version": "0.1.0"
 }
