@@ -1,0 +1,30 @@
+{
+ "source_id": "ecb-fx",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 222804,
+ "duplicates_removed": 0,
+ "files": [
+  "data/ecb-fx/year=2026/part.parquet"
+ ],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-24T10:29:27Z",
+ "meta": {
+  "source_id": "ecb-fx",
+  "name": "ECB euro foreign exchange reference rates",
+  "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+  "licence": "ECB reuse terms (free, source must be cited)",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "Source: European Central Bank, euro foreign exchange reference rates",
+  "classification": "public",
+  "min_interval_s": 1.0
+ },
+ "wall_s": 1.71,
+ "cpu_s": 0.3,
+ "max_rss_mb": 209.8,
+ "requests": 1,
+ "bytes_in": 645687,
+ "errors": 0
+}

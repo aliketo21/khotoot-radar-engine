@@ -1,0 +1,39 @@
+{
+ "source_id": "wikimedia-pageviews",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 661,
+ "duplicates_removed": 0,
+ "files": [
+  "data/wikimedia-pageviews/year=2016/part.parquet",
+  "data/wikimedia-pageviews/year=2017/part.parquet",
+  "data/wikimedia-pageviews/year=2018/part.parquet",
+  "data/wikimedia-pageviews/year=2019/part.parquet",
+  "data/wikimedia-pageviews/year=2020/part.parquet",
+  "data/wikimedia-pageviews/year=2021/part.parquet",
+  "data/wikimedia-pageviews/year=2022/part.parquet",
+  "data/wikimedia-pageviews/year=2023/part.parquet",
+  "data/wikimedia-pageviews/year=2024/part.parquet",
+  "data/wikimedia-pageviews/year=2025/part.parquet",
+  "data/wikimedia-pageviews/year=2026/part.parquet"
+ ],
+ "retrieved_at": "2026-12-14T20:09:36Z",
+ "meta": {
+  "source_id": "wikimedia-pageviews",
+  "name": "Wikimedia Pageviews (monthly, user agents)",
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/",
+  "licence": "CC0-1.0",
+  "redistribution": "allowed",
+  "publication": "pending",
+  "citation": "Wikimedia Foundation pageviews (CC0)",
+  "classification": "public",
+  "min_interval_s": 0.5
+ },
+ "wall_s": 2.83,
+ "cpu_s": 0.05,
+ "max_rss_mb": 810.5,
+ "requests": 6,
+ "bytes_in": 105519,
+ "errors": 0
+}

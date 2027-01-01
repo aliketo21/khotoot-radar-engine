@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "e335b4192b52b31aba9749e7ee8076e062c094bcbc26f4dc8f8a54a50a43175e",
+ "rows": 60,
+ "source_id": "wikimedia-pageviews",
+ "source_url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/",
+ "licence": "CC0-1.0",
+ "redistribution": "allowed",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "Wikimedia Foundation pageviews (CC0)",
+ "retrieved_at": "2026-12-14T20:09:36Z",
+ "engine_version": "0.1.0"
+}

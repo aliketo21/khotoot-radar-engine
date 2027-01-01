@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "3c40ae8ea0e6205212106bbf17e2405a840402d966f3a0bec8ceb8c45bc423f4",
+ "rows": 204,
+ "source_id": "wikidata-countries",
+ "source_url": "https://query.wikidata.org/sparql",
+ "licence": "CC0-1.0",
+ "redistribution": "allowed",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "Wikidata (CC0)",
+ "retrieved_at": "2027-01-01T11:54:50Z",
+ "engine_version": "0.1.0"
+}

@@ -1,0 +1,28 @@
+{
+ "source_id": "unhcr-population",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 7618,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-14T22:46:35Z",
+ "meta": {
+  "source_id": "unhcr-population",
+  "name": "UNHCR Refugee Population Statistics (by country of origin)",
+  "url": "https://api.unhcr.org/population/v1/population/",
+  "licence": "CC-BY-4.0",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "UNHCR Refugee Population Statistics Database (CC BY 4.0), https://www.unhcr.org/terms-use-datasets",
+  "classification": "public",
+  "min_interval_s": 0.5
+ },
+ "wall_s": 1.57,
+ "cpu_s": 0.22,
+ "max_rss_mb": 816.3,
+ "requests": 1,
+ "bytes_in": 2047854,
+ "errors": 0
+}

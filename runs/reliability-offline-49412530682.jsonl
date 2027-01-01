@@ -1,0 +1,19 @@
+{"test": "baseline write", "pass": true, "detail": "ok files=10"}
+{"test": "provenance sidecar", "pass": true, "detail": ["citation", "classification", "engine_version", "file", "licence", "publication", "redistribution", "retrieved_at", "rows", "sha256", "source_id", "source_url"]}
+{"test": "same-day idempotence (no partition rewritten)", "pass": true, "detail": "rewritten=[]"}
+{"test": "retrieval timestamp does not rewrite history", "pass": true, "detail": "provenance unchanged on identical data"}
+{"test": "incremental update touches only changed partition", "pass": true, "detail": ["data/rel-test/year=2009/part.parquet"]}
+{"test": "rate limit: 429 honoured with Retry-After then success", "pass": true, "detail": "calls=2 waited=1.0s errors=1"}
+{"test": "5xx: retries then fails, history intact", "pass": true, "detail": "calls=3 err=HTTPError: 503"}
+{"test": "4xx fails fast without retry, history intact", "pass": true, "detail": "HTTPError: 404 Client Error: None for url: https://example.t"}
+{"test": "malformed payload refused", "pass": true, "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"}
+{"test": "empty result refused", "pass": true, "detail": "ValueError: empty result refused (nothing written)"}
+{"test": "missing key column refused", "pass": true, "detail": "ValueError: key columns missing: ['k']"}
+{"test": "null key values refused", "pass": true, "detail": "ValueError: 1 rows with null key values refused"}
+{"test": "schema violation refused", "pass": true, "detail": "SchemaErrors: {\n    \"DATA\": {\n        \"DATAFRAME_CHECK\": [\n "}
+{"test": "partial retrieval cannot overwrite history (shrink guard)", "pass": true, "detail": "status=partial guarded=10"}
+{"test": "deliberate correction possible with allow_shrink", "pass": true, "detail": 10}
+{"test": "unchanged bulk file not re-downloaded (ETag -> 304)", "pass": true, "detail": "HTTP 304 for https://example.test/bulk.json"}
+{"test": "unchanged content without validators detected by hash", "pass": true, "detail": "identical content for https://example.test/bulk.json"}
+{"test": "incremental fetch merges into history (no loss)", "pass": true, "detail": "2009 rows=3 (was 2, +1 new), 2000 rows=2 untouched"}
+{"summary": "18/18 passed"}

@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "f793ecbf91a7e546ca604766fa8931a87ebcada0a6ee36b14186a7437adbc257",
+ "rows": 195,
+ "source_id": "unhcr-population",
+ "source_url": "https://api.unhcr.org/population/v1/population/",
+ "licence": "CC-BY-4.0",
+ "redistribution": "attribution-required",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "UNHCR Refugee Population Statistics Database (CC BY 4.0), https://www.unhcr.org/terms-use-datasets",
+ "retrieved_at": "2026-12-14T20:08:13Z",
+ "engine_version": "0.1.0"
+}

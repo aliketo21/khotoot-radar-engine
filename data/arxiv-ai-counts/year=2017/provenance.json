@@ -1,0 +1,14 @@
+{
+ "file": "part.parquet",
+ "sha256": "9fdadc9e0cf2240d4afe61494ff6aecf3698ab7fecb19b082d8cd116e0d8ac51",
+ "rows": 6,
+ "source_id": "arxiv-ai-counts",
+ "source_url": "https://export.arxiv.org/api/query",
+ "licence": "CC0-1.0 (metadata)",
+ "redistribution": "allowed",
+ "publication": "pending",
+ "classification": "public",
+ "citation": "arXiv API (metadata CC0). Thank you to arXiv for use of its open access interoperability.",
+ "retrieved_at": "2026-12-14T23:08:36Z",
+ "engine_version": "0.1.0"
+}

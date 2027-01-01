@@ -1,0 +1,186 @@
+[
+ {
+  "source_id": "gdelt-doc-timeline",
+  "run1": {
+   "status": "error",
+   "rows": 0,
+   "wall_s": 618.0,
+   "requests": 10,
+   "bytes_in": 424441,
+   "error": "HTTPError: 429"
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "error",
+   "rows": 0,
+   "wall_s": 532.43,
+   "requests": 6,
+   "bytes_in": 0,
+   "error": "HTTPError: 429"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 10,
+  "idempotent": false
+ },
+ {
+  "source_id": "owid-energy",
+  "run1": {
+   "status": "ok",
+   "rows": 11285,
+   "wall_s": 0.6,
+   "requests": 1,
+   "bytes_in": 9229369,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.03,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 61,
+  "idempotent": true
+ },
+ {
+  "source_id": "ucdp-brd-conflict",
+  "run1": {
+   "status": "ok",
+   "rows": 1650,
+   "wall_s": 1.12,
+   "requests": 1,
+   "bytes_in": 39816,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.46,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-261-csv.zip"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 37,
+  "idempotent": true
+ },
+ {
+  "source_id": "ucdp-ged-country-year",
+  "run1": {
+   "status": "ok",
+   "rows": 3999,
+   "wall_s": 4.73,
+   "requests": 1,
+   "bytes_in": 39122522,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "unchanged",
+   "rows": 0,
+   "wall_s": 0.7,
+   "requests": 1,
+   "bytes_in": 0,
+   "error": "HTTP 304 for https://ucdp.uu.se/downloads/ged/ged261-csv.zip"
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 37,
+  "idempotent": true
+ },
+ {
+  "source_id": "unhcr-population",
+  "run1": {
+   "status": "ok",
+   "rows": 7618,
+   "wall_s": 3.03,
+   "requests": 1,
+   "bytes_in": 2047854,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "ok",
+   "rows": 7618,
+   "wall_s": 1.57,
+   "requests": 1,
+   "bytes_in": 2047854,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 75,
+  "idempotent": true
+ },
+ {
+  "source_id": "wikidata-countries",
+  "run1": {
+   "status": "ok",
+   "rows": 204,
+   "wall_s": 5.79,
+   "requests": 1,
+   "bytes_in": 140554,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "ok",
+   "rows": 204,
+   "wall_s": 0.03,
+   "requests": 1,
+   "bytes_in": 140554,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 1,
+  "idempotent": true
+ },
+ {
+  "source_id": "wikimedia-pageviews",
+  "run1": {
+   "status": "ok",
+   "rows": 661,
+   "wall_s": 2.65,
+   "requests": 6,
+   "bytes_in": 105519,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "ok",
+   "rows": 661,
+   "wall_s": 2.54,
+   "requests": 6,
+   "bytes_in": 105519,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 11,
+  "idempotent": true
+ },
+ {
+  "source_id": "worldbank-wdi",
+  "run1": {
+   "status": "ok",
+   "rows": 140448,
+   "wall_s": 7.48,
+   "requests": 8,
+   "bytes_in": 912823,
+   "error": null
+  },
+  "run1_partitions_changed": 0,
+  "run2": {
+   "status": "ok",
+   "rows": 140448,
+   "wall_s": 7.44,
+   "requests": 8,
+   "bytes_in": 912823,
+   "error": null
+  },
+  "run2_partitions_changed": 0,
+  "partitions_total": 66,
+  "idempotent": true
+ }
+]

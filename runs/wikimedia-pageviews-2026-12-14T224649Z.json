@@ -1,0 +1,28 @@
+{
+ "source_id": "wikimedia-pageviews",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 661,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-14T22:46:49Z",
+ "meta": {
+  "source_id": "wikimedia-pageviews",
+  "name": "Wikimedia Pageviews (monthly, user agents)",
+  "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/",
+  "licence": "CC0-1.0",
+  "redistribution": "allowed",
+  "publication": "pending",
+  "citation": "Wikimedia Foundation pageviews (CC0)",
+  "classification": "public",
+  "min_interval_s": 0.5
+ },
+ "wall_s": 2.54,
+ "cpu_s": 0.04,
+ "max_rss_mb": 816.3,
+ "requests": 6,
+ "bytes_in": 105519,
+ "errors": 0
+}

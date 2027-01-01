@@ -1,0 +1,28 @@
+{
+ "source_id": "ucdp-brd-conflict",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 1650,
+ "duplicates_removed": 0,
+ "files": [],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-14T22:46:18Z",
+ "meta": {
+  "source_id": "ucdp-brd-conflict",
+  "name": "UCDP Battle-Related Deaths 26.1 (conflict level)",
+  "url": "https://ucdp.uu.se/downloads/brd/ucdp-brd-conf-261-csv.zip",
+  "licence": "CC-BY-4.0",
+  "redistribution": "attribution-required",
+  "publication": "pending",
+  "citation": "UCDP (CC BY 4.0). Davies, Pettersson & Öberg (2026) Organized violence 1989-2025, Journal of Peace Research; Sundberg & Melander (2013). Data from UCDP / DEMSCORE.",
+  "classification": "public",
+  "min_interval_s": 2
+ },
+ "wall_s": 1.12,
+ "cpu_s": 0.13,
+ "max_rss_mb": 276.6,
+ "requests": 1,
+ "bytes_in": 39816,
+ "errors": 0
+}

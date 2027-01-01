@@ -1,0 +1,30 @@
+{
+ "source_id": "arxiv-ai-counts",
+ "engine_version": "0.1.0",
+ "status": "ok",
+ "error": null,
+ "rows": 102,
+ "duplicates_removed": 0,
+ "files": [
+  "data/arxiv-ai-counts/year=2026/part.parquet"
+ ],
+ "guarded_partitions": [],
+ "retrieved_at": "2026-12-21T11:09:53Z",
+ "meta": {
+  "source_id": "arxiv-ai-counts",
+  "name": "arXiv yearly submission counts, AI-related categories",
+  "url": "https://export.arxiv.org/api/query",
+  "licence": "CC0-1.0 (metadata)",
+  "redistribution": "allowed",
+  "publication": "pending",
+  "citation": "arXiv API (metadata CC0). Thank you to arXiv for use of its open access interoperability.",
+  "classification": "public",
+  "min_interval_s": 6.0
+ },
+ "wall_s": 60.04,
+ "cpu_s": 0.03,
+ "max_rss_mb": 248.3,
+ "requests": 6,
+ "bytes_in": 17280,
+ "errors": 0
+}
